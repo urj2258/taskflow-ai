@@ -1,0 +1,16 @@
+
+# Valid comments
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+*.log
+.vscode
+.idea
+
+# Secrets - CRITICAL
+.env
+.env.local
+server/.env
+*.env
