@@ -15,11 +15,16 @@ import { FieldValue } from "firebase-admin/firestore";
 
 const app = express();
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
 
 app.use(cors());
 app.use(express.json());
+
+// --- ROOT ROUTE (For Render Checks) ---
+app.get("/", (req, res) => {
+  res.send("Taskflow backend is running");
+});
 
 // --- HEALTH CHECK ---
 app.get("/health", (req, res) => {
@@ -933,11 +938,9 @@ Header: <1–3 words>`,
   }
 });
 
-// Only listen if not running in Vercel (Vercel exports the app)
-if (process.env.NODE_ENV !== "production") {
-  app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-  });
-}
+// Listen explicitly for Render (or any environment)
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 
 export default app;
