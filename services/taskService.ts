@@ -1,26 +1,25 @@
+import { Task, Habit, User } from "../types";
+import { MOCK_TASKS } from "../constants";
 
-import { Task, Habit, User } from '../types';
-import { MOCK_TASKS } from '../constants';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 const getHeaders = () => {
-  const token = localStorage.getItem('stp_token');
+  const token = localStorage.getItem("stp_token");
   return {
-    'Content-Type': 'application/json',
-    'Authorization': token ? `Bearer ${token}` : ''
+    "Content-Type": "application/json",
+    Authorization: token ? `Bearer ${token}` : "",
   };
 };
 
 export const registerUser = async (data: any) => {
   const res = await fetch(`${API_URL}/auth/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
   });
   if (!res.ok) {
     const err = await res.json();
-    throw new Error(err.error || 'Registration failed');
+    throw new Error(err.error || "Registration failed");
   }
   return await res.json();
 };
@@ -33,27 +32,26 @@ export const getUser = async () => {
 
 export const loginUser = async (data: any) => {
   const res = await fetch(`${API_URL}/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
   });
   if (!res.ok) {
     const err = await res.json();
-    throw new Error(err.error || 'Login failed');
+    throw new Error(err.error || "Login failed");
   }
   return await res.json();
 };
 
 export const updateUserProfile = async (data: Partial<User>) => {
   const res = await fetch(`${API_URL}/users/update`, {
-    method: 'POST',
+    method: "POST",
     headers: getHeaders(),
-    body: JSON.stringify(data)
+    body: JSON.stringify(data),
   });
-  if (!res.ok) throw new Error('Update failed');
+  if (!res.ok) throw new Error("Update failed");
   return await res.json();
 };
-
 
 // --- TASKS ---
 
@@ -85,13 +83,13 @@ export const saveTask = async (task: Task): Promise<Task[]> => {
 
     // Check if ID is likely a UUID (server generated) or temp (timestamp/random string)
     // UUID regex logic or simple length check. UUIDs are 36 chars. Timestamps are ~13.
-    const isTempId = task.id.length < 30 || !task.id.includes('-');
+    const isTempId = task.id.length < 30 || !task.id.includes("-");
 
     if (isTempId) {
       const createRes = await fetch(`${API_URL}/tasks`, {
-        method: 'POST',
+        method: "POST",
         headers: getHeaders(),
-        body: JSON.stringify(task)
+        body: JSON.stringify(task),
       });
       if (!createRes.ok) {
         const err = await createRes.json();
@@ -99,17 +97,17 @@ export const saveTask = async (task: Task): Promise<Task[]> => {
       }
     } else {
       const updateRes = await fetch(`${API_URL}/tasks/${task.id}`, {
-        method: 'PUT',
+        method: "PUT",
         headers: getHeaders(),
-        body: JSON.stringify(task)
+        body: JSON.stringify(task),
       });
 
       if (updateRes.status === 404) {
         // Fallback if UUID not found? Should happen only if deleted on server?
         const createRes = await fetch(`${API_URL}/tasks`, {
-          method: 'POST',
+          method: "POST",
           headers: getHeaders(),
-          body: JSON.stringify(task)
+          body: JSON.stringify(task),
         });
         if (!createRes.ok) throw new Error("Failed to save");
       } else if (!updateRes.ok) {
@@ -126,7 +124,10 @@ export const saveTask = async (task: Task): Promise<Task[]> => {
 
 export const deleteTask = async (id: string): Promise<Task[]> => {
   try {
-    await fetch(`${API_URL}/tasks/${id}`, { method: 'DELETE', headers: getHeaders() });
+    await fetch(`${API_URL}/tasks/${id}`, {
+      method: "DELETE",
+      headers: getHeaders(),
+    });
     return await getTasks();
   } catch (e) {
     console.error(e);
@@ -136,7 +137,10 @@ export const deleteTask = async (id: string): Promise<Task[]> => {
 
 export const toggleTaskCompletion = async (id: string) => {
   try {
-    const res = await fetch(`${API_URL}/tasks/${id}/toggle`, { method: 'PATCH', headers: getHeaders() });
+    const res = await fetch(`${API_URL}/tasks/${id}/toggle`, {
+      method: "PATCH",
+      headers: getHeaders(),
+    });
     const data = await res.json();
     // data = { task, user, rewarded, points }
     const tasks = await getTasks();
@@ -148,10 +152,10 @@ export const toggleTaskCompletion = async (id: string) => {
 };
 
 export const getWeeklyStats = (tasks: Task[]) => {
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const stats = days.map(day => ({ day, completed: 0, total: 0 }));
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const stats = days.map((day) => ({ day, completed: 0, total: 0 }));
 
-  tasks.forEach(task => {
+  tasks.forEach((task) => {
     const taskDate = new Date(task.date);
     const dayIndex = taskDate.getDay();
     if (stats[dayIndex]) {
@@ -178,20 +182,26 @@ export const getHabits = async (): Promise<Habit[]> => {
 
 export const addHabit = async (title: string): Promise<Habit[]> => {
   await fetch(`${API_URL}/habits`, {
-    method: 'POST',
+    method: "POST",
     headers: getHeaders(),
-    body: JSON.stringify({ title })
+    body: JSON.stringify({ title }),
   });
   return await getHabits();
 };
 
 export const deleteHabit = async (id: string): Promise<Habit[]> => {
-  await fetch(`${API_URL}/habits/${id}`, { method: 'DELETE', headers: getHeaders() });
+  await fetch(`${API_URL}/habits/${id}`, {
+    method: "DELETE",
+    headers: getHeaders(),
+  });
   return await getHabits();
 };
 
 export const toggleHabitForToday = async (id: string): Promise<Habit[]> => {
-  await fetch(`${API_URL}/habits/${id}/toggle`, { method: 'PATCH', headers: getHeaders() });
+  await fetch(`${API_URL}/habits/${id}/toggle`, {
+    method: "PATCH",
+    headers: getHeaders(),
+  });
   return await getHabits();
 };
 
@@ -199,11 +209,11 @@ export const toggleHabitForToday = async (id: string): Promise<Habit[]> => {
 
 export const saveFocusSession = async (duration: number) => {
   const res = await fetch(`${API_URL}/focus/session`, {
-    method: 'POST',
+    method: "POST",
     headers: getHeaders(),
-    body: JSON.stringify({ duration })
+    body: JSON.stringify({ duration }),
   });
-  if (!res.ok) throw new Error('Failed to save session');
+  if (!res.ok) throw new Error("Failed to save session");
   return await res.json();
 };
 
@@ -215,27 +225,37 @@ export const getStoreItems = async () => {
 
 export const purchaseStoreItem = async (itemId: string) => {
   const res = await fetch(`${API_URL}/shop/buy/${itemId}`, {
-    method: 'POST',
-    headers: getHeaders()
+    method: "POST",
+    headers: getHeaders(),
   });
 
   if (!res.ok) {
     const err = await res.json();
-    throw new Error(err.error || 'Purchase failed');
+    throw new Error(err.error || "Purchase failed");
   }
   return await res.json();
 };
 
-export const generateSubtasks = async (taskTitle: string): Promise<string[]> => {
+export const generateSubtasks = async (
+  taskTitle: string,
+): Promise<string[]> => {
   const res = await fetch(`${API_URL}/api/ai-suggestions`, {
-    method: 'POST',
+    method: "POST",
     headers: getHeaders(),
-    body: JSON.stringify({ taskTitle })
+    body: JSON.stringify({ taskTitle }),
   });
 
   if (!res.ok) {
-    const err = await res.json();
-    throw new Error(err.error || 'Failed to generate subtasks');
+    if (res.status === 401 || res.status === 403) {
+      throw new Error("Session expired. Please log in again.");
+    }
+    const text = await res.text();
+    try {
+      const err = JSON.parse(text);
+      throw new Error(err.error || "Failed to generate subtasks");
+    } catch (e) {
+      throw new Error(`Error ${res.status}: ${text}`);
+    }
   }
 
   const data = await res.json();
@@ -249,16 +269,18 @@ export const getJournal = async () => {
 };
 
 export const getTodayJournal = async () => {
-  const res = await fetch(`${API_URL}/journal/today`, { headers: getHeaders() });
+  const res = await fetch(`${API_URL}/journal/today`, {
+    headers: getHeaders(),
+  });
   if (!res.ok) throw new Error("Failed to fetch today entry");
   return await res.json();
 };
 
 export const saveJournal = async (content: string, mood: string) => {
   const res = await fetch(`${API_URL}/journal`, {
-    method: 'POST',
+    method: "POST",
     headers: getHeaders(),
-    body: JSON.stringify({ content, mood })
+    body: JSON.stringify({ content, mood }),
   });
   if (!res.ok) throw new Error("Failed to save journal");
   return await res.json();
@@ -271,10 +293,23 @@ export async function getAiSuggestions(taskName: string) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...getHeaders()
+      ...getHeaders(),
     },
     body: JSON.stringify({ taskName }),
   });
+
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      throw new Error("Session expired. Please log in again.");
+    }
+    const text = await res.text();
+    try {
+      const err = JSON.parse(text);
+      throw new Error(err.error || "AI Error");
+    } catch (e) {
+      throw new Error(`Error ${res.status}: ${text}`);
+    }
+  }
 
   return res.json();
 }

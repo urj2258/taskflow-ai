@@ -1,5 +1,5 @@
 {
-  "name": "Smart Task Planner",
+  "name": "Task Manager",
   "description": "A premium, modern task management web application featuring a vibrant Teal & Orange aesthetic, task tracking, weekly analytics, and smart organization. Built with React, TypeScript, and Tailwind CSS.",
   "requestFramePermissions": []
 }

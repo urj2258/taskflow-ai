@@ -19,11 +19,13 @@ TaskArena-AI is a modern, gamified task management application designed to help 
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - **Framework**: React (Vite)
 - **Styling**: Tailwind CSS, Lucide Icons
 - **State/Charts**: Recharts, React Hooks
 
 ### Backend
+
 - **Runtime**: Node.js (Express)
 - **Database**: Firebase Firestore (NoSQL)
 - **Auth**: Custom JWT Authentication (backed by Firestore)
@@ -33,6 +35,7 @@ TaskArena-AI is a modern, gamified task management application designed to help 
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Node.js (v18+)
 - Firebase Project (Firestore enabled)
 - Groq API Key
@@ -40,6 +43,7 @@ TaskArena-AI is a modern, gamified task management application designed to help 
 ### Installation
 
 1.  **Clone the Repository**
+
     ```bash
     git clone https://github.com/yourusername/taskarena-ai.git
     cd taskarena-ai
@@ -47,17 +51,18 @@ TaskArena-AI is a modern, gamified task management application designed to help 
 
 2.  **Environment Setup**
     Create a `.env` file in the root directory:
+
     ```env
     # BACKEND
     PORT=5000
     VITE_API_URL=http://localhost:5000
     JWT_SECRET=your_jwt_secret
-    
+
     # FIREBASE (Service Account)
     FIREBASE_PROJECT_ID=your-project-id
     FIREBASE_CLIENT_EMAIL=your-service-email@app.iam.gserviceaccount.com
     FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n..."
-    
+
     # AI & EMAIL
     GROQ_API_KEY=gsk_...
     MAIL_HOST=smtp.gmail.com
@@ -66,10 +71,11 @@ TaskArena-AI is a modern, gamified task management application designed to help 
     ```
 
 3.  **Install Dependencies**
+
     ```bash
     # Install root/frontend dependencies
     npm install
-    
+
     # Install backend dependencies
     cd server
     npm install
@@ -89,6 +95,7 @@ TaskArena-AI is a modern, gamified task management application designed to help 
 ## 🌍 Deployment
 
 ### Backend (Render / Railway)
+
 1.  Connect your repository.
 2.  Set `Root Directory` to `server`.
 3.  Add all environment variables from `.env`.
@@ -96,6 +103,7 @@ TaskArena-AI is a modern, gamified task management application designed to help 
 5.  Start Command: `ts-node index.ts` (or `node index.js` if compiled).
 
 ### Frontend (Vercel / Netlify)
+
 1.  Connect your repository.
 2.  Set `Build Command` to `npm run build`.
 3.  Set `Output Directory` to `dist`.

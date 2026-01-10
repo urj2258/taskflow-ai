@@ -1,7 +1,11 @@
-
-export type Priority = 'Low' | 'Medium' | 'High';
-export type Category = 'Work' | 'Personal' | 'Health' | 'Learning' | 'Finance';
-export type Feeling = 'Confident' | 'Stressed' | 'Excited' | 'Neutral' | 'Tired';
+export type Priority = "Low" | "Medium" | "High";
+export type Category = "Work" | "Personal" | "Health" | "Learning" | "Finance";
+export type Feeling =
+  | "Confident"
+  | "Stressed"
+  | "Excited"
+  | "Neutral"
+  | "Tired";
 
 export interface Subtask {
   id: string;
@@ -41,7 +45,7 @@ export interface User {
   points: number; // Unified
   streak: number;
   unlockedItems: string[]; // IDs of unlocked store items
-  activeTheme: string;     // ID of the active theme
+  activeTheme: string; // ID of the active theme
   writingStreak?: number;
   lastWritten?: string;
 }
@@ -61,13 +65,13 @@ export interface DailyStats {
 }
 
 export enum FilterType {
-  ALL = 'All',
-  TODAY = 'Today',
-  UPCOMING = 'Upcoming',
-  COMPLETED = 'Completed'
+  ALL = "All",
+  TODAY = "Today",
+  UPCOMING = "Upcoming",
+  COMPLETED = "Completed",
 }
 
-export type StoreItemType = 'theme' | 'avatar';
+export type StoreItemType = "theme" | "avatar";
 
 export interface StoreItem {
   id: string;

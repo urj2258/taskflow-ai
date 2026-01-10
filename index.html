@@ -1,71 +1,75 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Smart Task Planner</title>
+    <title>Task Manager</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <script>
       tailwind.config = {
-        darkMode: 'class',
+        darkMode: "class",
         theme: {
           extend: {
             fontFamily: {
-              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
             },
             colors: {
               // Dynamic Colors via CSS Variables
-              primary: 'rgb(var(--color-primary) / <alpha-value>)',
-              secondary: 'rgb(var(--color-secondary) / <alpha-value>)',
-              
+              primary: "rgb(var(--color-primary) / <alpha-value>)",
+              secondary: "rgb(var(--color-secondary) / <alpha-value>)",
+
               // Cool Slate Grays for clean UI
               gray: {
-                50: '#F8FAFC',
-                100: '#F1F5F9',
-                200: '#E2E8F0',
-                300: '#CBD5E1',
-                400: '#94A3B8',
-                500: '#64748B',
-                600: '#475569',
-                700: '#334155',
-                800: '#1E293B',
-                900: '#0F172A',
+                50: "#F8FAFC",
+                100: "#F1F5F9",
+                200: "#E2E8F0",
+                300: "#CBD5E1",
+                400: "#94A3B8",
+                500: "#64748B",
+                600: "#475569",
+                700: "#334155",
+                800: "#1E293B",
+                900: "#0F172A",
               },
-              
+
               // Dark Mode
-              dark: '#0F172A', // Slate 900
-              'dark-surface': '#1E293B', // Slate 800
-            }
-          }
-        }
-      }
+              dark: "#0F172A", // Slate 900
+              "dark-surface": "#1E293B", // Slate 800
+            },
+          },
+        },
+      };
     </script>
     <style>
       :root {
         /* Default Theme: Vibrant Orange & Teal */
-        --color-primary: 255 159 67;   /* #FF9F43 */
-        --color-secondary: 0 150 136;  /* #009688 */
+        --color-primary: 255 159 67; /* #FF9F43 */
+        --color-secondary: 0 150 136; /* #009688 */
       }
 
       body {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        background-color: #F8FAFC; /* Gray-50 */
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f8fafc; /* Gray-50 */
       }
       .dark body {
-        background-color: #0F172A; /* Slate-900 */
+        background-color: #0f172a; /* Slate-900 */
       }
-      
+
       /* Solid Card Utilities */
       .glass-panel {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
       }
-      
+
       .dark .glass-panel {
-        background: #1e293b; 
+        background: #1e293b;
         border: 1px solid #334155;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
       }
@@ -73,9 +77,11 @@
       .glass-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
       }
-      
+
       .dark .glass-card {
         background: #1e293b;
         border: 1px solid #334155;
@@ -91,7 +97,7 @@
         background: transparent;
       }
       ::-webkit-scrollbar-thumb {
-        background: rgba(148, 163, 184, 0.5); 
+        background: rgba(148, 163, 184, 0.5);
         border-radius: 10px;
       }
       .dark ::-webkit-scrollbar-thumb {
@@ -100,30 +106,38 @@
 
       /* Animation for store items */
       @keyframes pop {
-        0% { transform: scale(0.95); }
-        50% { transform: scale(1.05); }
-        100% { transform: scale(1); }
+        0% {
+          transform: scale(0.95);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
       }
       .animate-pop {
         animation: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
-    "recharts": "https://esm.sh/recharts@^3.6.0",
-    "@google/genai": "https://esm.sh/@google/genai"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="text-slate-800 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-primary/30 selection:text-primary-900">
+    <script type="importmap">
+      {
+        "imports": {
+          "react/": "https://esm.sh/react@^19.2.3/",
+          "react": "https://esm.sh/react@^19.2.3",
+          "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+          "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+          "recharts": "https://esm.sh/recharts@^3.6.0",
+          "@google/genai": "https://esm.sh/@google/genai"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body
+    class="text-slate-800 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-primary/30 selection:text-primary-900"
+  >
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>
